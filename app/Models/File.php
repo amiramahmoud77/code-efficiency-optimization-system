@@ -4,8 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class File extends Model
 {
@@ -16,20 +14,17 @@ class File extends Model
         'path',
         'mime_type',
         'size',
+        'user_id',
+        'project_id',
     ];
 
-    public function project(): BelongsTo
-    {
-        return $this->belongsTo(Project::class);
-    }
-
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    public function codeSubmissions(): HasMany
+    public function project()
     {
-        return $this->hasMany(CodeSubmission::class);
+        return $this->belongsTo(Project::class);
     }
 }

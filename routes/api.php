@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\FileController;
 
 // Public routes (no token needed)
 Route::post('/register', [AuthController::class, 'register']);
@@ -15,11 +16,13 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
 
-    Route::prefix('project')->middleware('auth:sanctum')->group(function () {
-    Route::post('/create', [ProjectController::class, 'store'])->name('project.create');
-    Route::get('/list', [ProjectController::class, 'index'])->name('project.list');
-    Route::get('/{project}', [ProjectController::class, 'show'])->name('project.show');
-    Route::put('/{project}', [ProjectController::class, 'update'])->name('project.update');
-    Route::delete('/{project}', [ProjectController::class, 'destroy'])->name('project.destroy');
-});
+    // Projects CRUD
+    Route::post('/create-project', [ProjectController::class, 'store']);
+    Route::get('/my-projects', [ProjectController::class, 'index']);
+    Route::get('/project/{project}', [ProjectController::class, 'show']);
+    Route::put('/project/{project}', [ProjectController::class, 'update']);
+    Route::delete('/project/{project}', [ProjectController::class, 'destroy']);
+
+    
+    Route::post('/upload-file', [FileController::class, 'upload']);
 });

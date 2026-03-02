@@ -10,12 +10,12 @@ return new class extends Migration
     {
         Schema::create('files', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('project_id')->constrained()->onDelete('cascade');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('project_id')->constrained()->onDelete('cascade');
             $table->string('name');
-            $table->string('path'); 
+            $table->string('path'); // storage path
             $table->string('mime_type');
-            $table->unsignedBigInteger('size'); 
+            $table->unsignedBigInteger('size');
             $table->timestamps();
         });
     }
