@@ -4,35 +4,37 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CodeSubmission extends Model
 {
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
+        'project_id',
+        'file_id',
         'code_content',
         'language',
         'status',
     ];
 
-    public function file(): BelongsTo
-    {
-        return $this->belongsTo(File::class);
-    }
-
-    public function user(): BelongsTo
+    // ── Relations ────────────────────────────────────────────
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    public function project(): BelongsTo
+    public function project()
     {
         return $this->belongsTo(Project::class);
     }
 
-    public function analysisResult(): HasOne
+    public function file()
+    {
+        return $this->belongsTo(File::class);
+    }
+
+    public function analysisResult()
     {
         return $this->hasOne(AnalysisResult::class);
     }

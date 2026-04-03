@@ -11,11 +11,13 @@ class AnalysisResult extends Model
     use HasFactory;
 
     protected $fillable = [
-        'issues_found',
-        'suggestions',
-        'efficiency_score',
-        'raw_output',
-    ];
+    'code_submission_id',
+    'issues_found',
+    'suggestions',
+    'efficiency_score',
+    'optimized_code',
+    'raw_output',
+];
 
     protected $casts = [
         'issues_found' => 'array',
