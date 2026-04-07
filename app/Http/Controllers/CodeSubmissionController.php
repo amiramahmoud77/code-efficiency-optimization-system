@@ -12,7 +12,7 @@ class CodeSubmissionController extends Controller
 {
     // ────────────────────────────────────────────────────────────────
     // GET /my-submissions
-    // كل submissions  user 
+    //submissions  user 
     // ────────────────────────────────────────────────────────────────
    public function index(Request $request)
 {
