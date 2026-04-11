@@ -18,7 +18,7 @@
 > **🎓 Graduation Project — Faculty of Computer Science**  
 > An intelligent system that analyzes source code, detects inefficiencies, and suggests AI-powered optimizations across multiple programming languages.
 
----
+
 
 </div>
 
@@ -30,7 +30,7 @@
 
 > *Full system flow: from user authentication through AI analysis to optimized code output*
 </div>
----
+
 
 ## 🌟 What is CEOS?
 
