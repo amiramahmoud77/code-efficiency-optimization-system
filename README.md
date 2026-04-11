@@ -1,56 +1,70 @@
-# 🛠️ Code Efficiency Optimization System (Backend API)
-
-This repository contains the core **Backend Engine** for the Code Optimization System. Built with **Laravel**, it acts as a robust API Gateway that manages authentication, project orchestration, and seamless integration with AI analysis services.
-
-## 🏗️ System Architecture & Data Flow
-Based on the implemented architecture (see diagram below), the backend manages the entire lifecycle of a code analysis request:
+# <p align="center"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Code+Efficiency+Optimization+System;Advanced+Laravel+Backend+Architecture;Graduation+Project+2026" alt="Typing SVG" /></p>
 
 <p align="center">
-  <img src="Gemini_Generated_Image_l16tvql16tvql16t.png" alt="System Architecture" width="850">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=AmiraMahmoud&repo=Code_Efficiency_OP&theme=tokyonight" alt="Project Pin" />
 </p>
 
-### The Workflow:
-1.  **Authentication Layer:** Users authenticate via **Laravel Sanctum**. The system supports standard Register/Login alongside **Socialite integration** (Google, Apple, Facebook).
-2.  **Request Handling:** Requests flow through **Custom Middlewares** for Auth Validation and Log Out handling (Token Revocation).
-3.  **Core Logic (MVC):** The **Controller** processes the logic, while the **Model** interacts with the **MySQL Database** to manage Users, Projects, and Chat Logs.
-4.  **Asynchronous Processing:** To ensure high performance, code submission is handled via **Laravel Queues**. This prevents the API from blocking while waiting for the AI engine.
-5.  **AI Engine Integration:** The backend communicates with an external **FastAPI service** (AI Engine) to fetch optimization results and code analysis.
+---
+
+## 🏆 Project Trophies & Recognition
+<p align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=AmiraMahmoud&theme=tokyonight&column=4&margin-w=15&margin-h=15" alt="Trophies" />
+</p>
 
 ---
 
-## 💻 Backend Tech Stack
-* **Framework:** Laravel 10/11
-* **Language:** PHP 8.x
-* **Database:** MySQL (Relational Schema)
-* **Authentication:** Laravel Sanctum & Socialite
-* **Task Scheduling:** Laravel Queues & Workers
-* **API Documentation:** Postman 
+## 🏗️ System Architecture & Logic Flow
+> **The Backend Orchestrator:** This system handles complex code analysis through a multi-layered security and queuing architecture.
 
----
+```mermaid
+graph LR
+    A[Client] -- "Rest API" --> B((Laravel Gateway))
+    B -- "Sanctum" --> C{Auth Guard}
+    C -- "Job Dispatch" --> D[Redis/DB Queue]
+    D -- "Worker" --> E[AI Optimization Engine]
+    E -- "FastAPI" --> F[(MySQL Storage)]
+    F -- "Response" --> A
+    style B fill:#36BCF7,stroke:#333,stroke-width:2px
+    style E fill:#6f42c1,stroke:#333,stroke-width:2px
+⚡ The Core 12: Backend Capabilities
+<p align="center">
+<img src="https://www.google.com/search?q=https://img.shields.io/badge/Status-Production--Ready-success%3Fstyle%3Dfor-the-badge%26logo%3Dgithub" />
+</p>
 
-## 🔌 API Reference (Core Modules)
+OAuth 2.0 Integration: Google, Apple, and Facebook login.
 
-### 1. Authentication Module (`/api/auth`)
-* `POST /register` & `/login`: Core user management.
-* `GET /social-login/{provider}`: Handles OAuth with Google/Facebook/Apple.
-* `POST /logout`: Secure token revocation.
+Bearer Token Security: Managed via Laravel Sanctum.
 
-### 2. Project & File Management (`/api/projects`)
-* `POST /projects`: Create a new optimization workspace.
-* `POST /files/upload`: Secure file handling for source code.
-* `GET /projects/list`: Track history of analyzed projects.
+Token Revocation: Secure logout logic.
 
-### 3. Analysis & AI Chat System (`/api/analysis`)
-* `POST /submit-code`: Send code to the queue for optimization.
-* `GET /show-result`: Fetch the final optimized code and efficiency reports.
-* `POST /chat/send`: Interactive AI Chat specialized in discussing the uploaded code/file.
+Project Versioning: Tracking code iterations.
 
----
+Bulk File Upload: Multipart/form-data secure handling.
 
-## 🛠️ Key Backend Features Implemented
-* **Decoupled Architecture:** Separation between the API logic and the AI processing engine.
-* **Secure Auth Flow:** Complete Social Login integration and secure middleware guards.
-* **Efficiency via Queues:** Background processing for heavy code analysis tasks.
-* **Scalable ERD:** A database design optimized for tracking multiple versions of user projects and chat sessions.
+Async Processing: Non-blocking Laravel Queues.
 
----
+AI Engine Gateway: Specialized FastAPI bridge.
+
+Interactive AI Chat: Real-time optimization discussion.
+
+Automated Scoring: Code efficiency metrics.
+
+Custom Middlewares: Request logging & security layers.
+
+Scalable Schema: Optimized MySQL for chat/logs.
+
+API Documentation: Complete Postman collection.
+
+🛠️ Tech Stack & Contribution Activity
+<p align="center">
+<img src="https://www.google.com/search?q=https://skillicons.dev/icons%3Fi%3Dlaravel,php,mysql,redis,fastapi,py,docker,postman,github,git" />
+</p>
+
+<p align="center">
+<img src="https://www.google.com/search?q=https://github-readme-activity-graph.vercel.app/graph%3Fusername%3DAmiraMahmoud%26theme%3Dtokyonight%26area%3Dtrue" width="100%" />
+</p>
+
+🐍 Contribution Snake Game
+<p align="center">
+<img src="https://www.google.com/search?q=https://raw.githubusercontent.com/AmiraMahmoud/AmiraMahmoud/output/github-contribution-grid-snake.svg" alt="Snake Game" />
+</p>
