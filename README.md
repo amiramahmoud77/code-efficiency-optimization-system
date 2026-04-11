@@ -26,7 +26,7 @@
 
 <div align="center">
 
-<img src="docs/arch.png" width="90%" alt="CEOS System Architecture"/>
+<img src="assets/architecture.png" width="90%" alt="CEOS System Architecture"/>
 
 > *Full system flow: from user authentication through AI analysis to optimized code output*
 </div>
@@ -230,18 +230,59 @@ size                     raw\_output               ────
 
 </div>
 
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&duration=3000&pause=1000&color=6366F1&center=true&vCenter=true&width=600&lines=Getting+Started+%F0%9F%9A%80;Prerequisites;Set+Up+Project" alt="Typing SVG" />
+
+<br/>
+<br/>
+
+> *An intelligent system to optimize code efficiency across multiple languages.*
+
 ---
 
-## 🚀 Getting Started
+</div>
 
-### Prerequisites
-```bash
-PHP >= 8.2
-Composer
-MySQL
-````
+### 📋 Prerequisites
 
------
+| Tool | Recommended Version |
+| :--- | :--- |
+| ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white) | **>= 8.2** |
+| ![Composer](https://img.shields.io/badge/Composer-885630?style=flat-square&logo=composer&logoColor=white) | **Latest** |
+| ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) | **>= 8.0** |
+| ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) | **Latest** |
+
+---
+
+### ⚙️ Installation Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/amiramahmoud77/code-efficiency-optimization-system.git](https://github.com/amiramahmoud77/code-efficiency-optimization-system.git)
+   cd code-efficiency-optimization-system
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   composer install
+   ```
+
+3. **Configure Environment:**
+   *Copy `.env.example` to `.env` and configure your database settings.*
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. **Run Migrations:**
+   ```bash
+   php artisan migrate
+   ```
+
+5. **Serve the Application:**
+   ```bash
+   php artisan serve
+   ```
 
 
 
