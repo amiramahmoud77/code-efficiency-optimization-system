@@ -12,10 +12,16 @@ class MessageResource extends JsonResource
         return [
             'id'           => $this->id,
             'conversation_id' => $this->conversation_id,
-            'role'         => $this->role,           // 'user' or 'assistant'
+            'role'         => $this->role,
             'content'      => $this->content,
+            'code_content' => $this->code_content,          
+            'file'         => $this->when($this->file_id, [
+                'id'   => $this->file?->id,
+                'name' => $this->file?->name,
+                'url'  => $this->file?->path ? url('storage/' . $this->file->path) : null,
+            ]),
             'created_at'   => $this->created_at->format('Y-m-d H:i:s'),
-            'time'         => $this->created_at->format('H:i'),   
+            'time'         => $this->created_at->format('H:i'),
         ];
     }
 }

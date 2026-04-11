@@ -19,7 +19,7 @@ class ProjectController extends Controller
         return ProjectResource::collection($projects);
     }
 
-    public function store(Request $request): JsonResponse
+   public function store(Request $request)
 {
     $request->validate([
         'name'        => 'required|string|max:255',
@@ -33,7 +33,7 @@ class ProjectController extends Controller
         'status'      => 'active',
     ]);
 
-    return new ProjectResource($project);   
+    return new ProjectResource($project);
 }
     public function show(Project $project)
     {
