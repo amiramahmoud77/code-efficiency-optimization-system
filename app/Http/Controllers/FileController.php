@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\File;
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -10,22 +11,17 @@ class FileController extends Controller
 {
     /**
      * Upload a code file to a specific project
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\JsonResponse
      */
     public function upload(Request $request)
     {
-        
         $request->headers->set('Accept', 'application/json');
 
-        
-        $validated = $request->validate([
+        $request->validate([
             'project_id' => 'required|integer|exists:projects,id',
-            'file' => 'required|file|max:10240', // max 10MB
+            'file'       => 'required|file|max:10240',
         ]);
 
-        $project = \App\Models\Project::findOrFail($request->project_id);
+        $project = Project::findOrFail($request->project_id);
 
         if ($project->user_id !== auth()->id()) {
             return response()->json([
@@ -33,23 +29,51 @@ class FileController extends Controller
             ], 403);
         }
 
-       
         $file = $request->file('file');
-        $path = $file->store('files', 'public'); 
+        $path = $file->store('files', 'public');
 
-        
         $savedFile = File::create([
-            'user_id'     => auth()->id(),
-            'project_id'  => $project->id,
-            'name'        => $file->getClientOriginalName(),
-            'path'        => $path,
-            'mime_type'   => $file->getMimeType(),
-            'size'        => $file->getSize(),
+            'user_id'    => auth()->id(),
+            'project_id' => $project->id,
+            'name'       => $file->getClientOriginalName(),
+            'path'       => $path,
+            'mime_type'  => $file->getMimeType(),
+            'size'       => $file->getSize(),
         ]);
 
         return response()->json([
             'message' => 'File uploaded successfully',
             'file'    => $savedFile,
         ], 201);
+    }
+
+    /**
+     * Display all files for a specific project
+     */
+       
+    public function index(Project $project)
+    {
+        if ($project->user_id !== auth()->id()) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $files = $project->files()->latest()->get();
+
+        return response()->json($files);
+    }
+
+    /**
+     * Delete a file
+     */
+    public function destroy(File $file)
+    {
+        if ($file->user_id !== auth()->id()) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        Storage::disk('public')->delete($file->path);
+        $file->delete();
+
+        return response()->json(['message' => 'File deleted successfully']);
     }
 }
